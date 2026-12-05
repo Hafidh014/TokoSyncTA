@@ -38,5 +38,11 @@ interface ApiService {
         @Query("end_date") endDate: String? = null
     ): ApiResponse<List<HistoryItem>>
 
+    /** Mengambil laporan penjualan. */
+    @GET("reports/sales")
+    suspend fun salesReport(
+        @Query("start_date") startDate: String? = null,
+        @Query("end_date") endDate: String? = null
+    ): ApiResponse<SalesReport>
 
 }
