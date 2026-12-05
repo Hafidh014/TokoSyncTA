@@ -11,4 +11,14 @@ class SaleRepository(private val api: ApiService) {
         api.sales().data ?: emptyList()
     }
 
+    /** Membuat transaksi penjualan baru. */
+    suspend fun createSale(request: SaleRequest): Result<Sale> = runCatching {
+        api.createSale(request).data ?: error("Penjualan gagal disimpan")
+    }
+
+    /** Mengambil detail transaksi penjualan. */
+    suspend fun getSale(id: Int): Result<Sale> = runCatching {
+        api.sale(id).data ?: error("Detail penjualan tidak ditemukan")
+    }
+
 }
