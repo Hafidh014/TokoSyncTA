@@ -25,3 +25,9 @@ data class RefreshRequest(
     val refreshToken: String
 )
 
+/** Merepresentasikan data yang dikirim saat registrasi pengguna. */
+data class RegisterRequest(
+    val nama: String,
+    val email: String,
+    val password: String
+)
