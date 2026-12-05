@@ -20,4 +20,14 @@ interface ApiService {
     @POST("auth/login")
     suspend fun login(@Body request: LoginRequest): ApiResponse<LoginData>
 
+    /** Membuat akun pengguna baru. */
+    @POST("auth/register")
+    suspend fun register(@Body request: RegisterRequest): ApiResponse<User>
+    @POST("auth/refresh")
+    suspend fun refresh(@Body request: RefreshRequest): ApiResponse<LoginData>
+    @GET("auth/me")
+    suspend fun me(): ApiResponse<User>
+    @GET("dashboard")
+    suspend fun dashboard(): ApiResponse<Dashboard>
+
 }
