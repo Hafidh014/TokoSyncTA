@@ -91,4 +91,32 @@ interface ApiService {
     @DELETE("products/{id}")
     suspend fun deleteProduct(@Path("id") id: Int): ApiResponse<Unit>
 
+    /** Mengunggah foto produk menggunakan multipart form-data. */
+    @Multipart
+    @POST("products/{id}/photo")
+    suspend fun uploadProductPhoto(
+        @Path("id") id: Int,
+        @Part foto: MultipartBody.Part
+    ): ApiResponse<Product>
+
+    /** Mengambil seluruh supplier. */
+    @GET("suppliers")
+    suspend fun suppliers(): ApiResponse<List<Supplier>>
+
+    /** Membuat supplier baru. */
+    @POST("suppliers")
+    suspend fun createSupplier(@Body request: SupplierRequest): ApiResponse<Supplier>
+
+    /** Mengubah supplier berdasarkan ID. */
+    @PUT("suppliers/{id}")
+    suspend fun updateSupplier(
+        @Path("id") id: Int,
+        @Body request: SupplierRequest
+    ): ApiResponse<Supplier>
+
+    /** Menghapus supplier berdasarkan ID. */
+    @DELETE("suppliers/{id}")
+    suspend fun deleteSupplier(@Path("id") id: Int): ApiResponse<Unit>
+
+
 }
