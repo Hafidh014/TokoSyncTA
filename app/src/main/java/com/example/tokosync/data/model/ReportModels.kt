@@ -26,3 +26,12 @@ data class PurchasesReport(
     val transactions: List<PurchaseReportItem>
 )
 
+data class PurchasesSummary(val jumlah_transaksi: Int, val total_pembelian: Double)
+data class PurchaseReportItem(
+    val id: Int,
+    val tanggal: String?,
+    val total: String?,
+    val nama_supplier: String?
+)
+
+
