@@ -14,4 +14,10 @@ class ProductRepository(private val api: ApiService) {
         api.products().data ?: emptyList()
     }
 
+    /** Membuat produk baru. */
+    suspend fun createProduct(request: ProductRequest): Result<Product> = runCatching {
+        api.createProduct(request).data ?: error("Produk gagal dibuat")
+    }
+
+
 }
