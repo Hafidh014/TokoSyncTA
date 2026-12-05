@@ -20,3 +20,9 @@ data class SalesReportItem(
     val metode_pembayaran: String?
 )
 
+/** Merepresentasikan ringkasan laporan pembelian. */
+data class PurchasesReport(
+    val summary: PurchasesSummary,
+    val transactions: List<PurchaseReportItem>
+)
+
