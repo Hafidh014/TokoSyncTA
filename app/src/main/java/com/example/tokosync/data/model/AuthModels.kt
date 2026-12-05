@@ -13,3 +13,10 @@ data class LoginRequest(
     val password: String
 )
 
+/** Merepresentasikan data token hasil login atau refresh. */
+data class LoginData(
+    val accessToken: String,
+    val refreshToken: String,
+    val user: User
+)
+
