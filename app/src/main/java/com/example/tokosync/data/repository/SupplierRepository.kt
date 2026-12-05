@@ -21,5 +21,8 @@ class SupplierRepository(private val api: ApiService) {
         api.updateSupplier(id, request).data ?: error("Supplier gagal diubah")
     }
 
-
+    /** Menghapus supplier berdasarkan ID. */
+    suspend fun deleteSupplier(id: Int): Result<Unit> = runCatching {
+        api.deleteSupplier(id)
+    }.map { }
 }
