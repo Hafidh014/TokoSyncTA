@@ -10,3 +10,13 @@ data class HistoryItem(
     val payment_method: String?
 )
 
+/** Merepresentasikan ringkasan laporan penjualan. */
+data class SalesReport(val summary: SalesSummary, val transactions: List<SalesReportItem>)
+data class SalesSummary(val jumlah_transaksi: Int, val total_penjualan: Double)
+data class SalesReportItem(
+    val id: Int,
+    val tanggal: String?,
+    val total: String?,
+    val metode_pembayaran: String?
+)
+
