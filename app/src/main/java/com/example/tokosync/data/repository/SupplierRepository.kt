@@ -16,5 +16,10 @@ class SupplierRepository(private val api: ApiService) {
         api.createSupplier(request).data ?: error("Supplier gagal dibuat")
     }
 
+    /** Mengubah supplier berdasarkan ID. */
+    suspend fun updateSupplier(id: Int, request: SupplierRequest): Result<Supplier> = runCatching {
+        api.updateSupplier(id, request).data ?: error("Supplier gagal diubah")
+    }
+
 
 }
