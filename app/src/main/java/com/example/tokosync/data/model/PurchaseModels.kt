@@ -19,3 +19,13 @@ data class PurchaseItem(
     val harga_beli: Double
 )
 
+/** Merepresentasikan detail pembelian dari endpoint detail. */
+data class PurchaseDetail(
+    val id: Int,
+    val product_id: Int,
+    val nama_produk: String?,
+    val jumlah: Int,
+    val harga_beli: Double,
+    val subtotal: Double?
+)
+
