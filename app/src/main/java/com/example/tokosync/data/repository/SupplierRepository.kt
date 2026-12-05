@@ -11,5 +11,10 @@ class SupplierRepository(private val api: ApiService) {
         api.suppliers().data ?: emptyList()
     }
 
+    /** Membuat supplier baru. */
+    suspend fun createSupplier(request: SupplierRequest): Result<Supplier> = runCatching {
+        api.createSupplier(request).data ?: error("Supplier gagal dibuat")
+    }
+
 
 }
