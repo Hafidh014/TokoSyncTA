@@ -72,5 +72,23 @@ interface ApiService {
     @DELETE("categories/{id}")
     suspend fun deleteCategory(@Path("id") id: Int): ApiResponse<Unit>
 
+    /** Mengambil seluruh produk. */
+    @GET("products")
+    suspend fun products(): ApiResponse<List<Product>>
+
+    /** Membuat produk baru. */
+    @POST("products")
+    suspend fun createProduct(@Body request: ProductRequest): ApiResponse<Product>
+
+    /** Mengubah produk berdasarkan ID. */
+    @PUT("products/{id}")
+    suspend fun updateProduct(
+        @Path("id") id: Int,
+        @Body request: ProductRequest
+    ): ApiResponse<Product>
+
+    /** Menghapus produk berdasarkan ID. */
+    @DELETE("products/{id}")
+    suspend fun deleteProduct(@Path("id") id: Int): ApiResponse<Unit>
 
 }
