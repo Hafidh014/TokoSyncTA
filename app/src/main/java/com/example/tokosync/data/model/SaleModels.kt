@@ -10,3 +10,11 @@ data class Sale(
     val created_at: String? = null,
     val details: List<SaleDetail> = emptyList()
 )
+
+/** Merepresentasikan item produk dalam transaksi penjualan. */
+data class SaleItem(
+    val product_id: Int,
+    val jumlah: Int,
+    val harga_jual: Double = 0.0
+)
+
