@@ -19,5 +19,10 @@ class ProductRepository(private val api: ApiService) {
         api.createProduct(request).data ?: error("Produk gagal dibuat")
     }
 
+    /** Mengubah produk berdasarkan ID. */
+    suspend fun updateProduct(id: Int, request: ProductRequest): Result<Product> = runCatching {
+        api.updateProduct(id, request).data ?: error("Produk gagal diubah")
+    }
+
 
 }
