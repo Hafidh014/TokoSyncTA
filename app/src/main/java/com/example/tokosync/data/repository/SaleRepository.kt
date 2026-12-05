@@ -21,4 +21,13 @@ class SaleRepository(private val api: ApiService) {
         api.sale(id).data ?: error("Detail penjualan tidak ditemukan")
     }
 
+    /** Mengubah transaksi penjualan. */
+    suspend fun updateSale(id: Int, request: SaleRequest): Result<Sale> = runCatching {
+        api.updateSale(id, request).data ?: error("Penjualan gagal diubah")
+    }
+
+    /** Menghapus transaksi penjualan berdasarkan ID. */
+    suspend fun deleteSale(id: Int): Result<Unit> = runCatching {
+        api.deleteSale(id)
+    }.map { }
 }
