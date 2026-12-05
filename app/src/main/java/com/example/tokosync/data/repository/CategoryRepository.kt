@@ -17,4 +17,13 @@ class CategoryRepository(private val api: ApiService) {
         api.createCategory(request).data ?: error("Kategori gagal dibuat")
     }
 
+    /** Mengubah data kategori berdasarkan ID. */
+    suspend fun updateCategory(id: Int, request: CategoryRequest): Result<Category> = runCatching {
+        api.updateCategory(id, request).data ?: error("Kategori gagal diubah")
+    }
+
+    /** Menghapus kategori berdasarkan ID. */
+    suspend fun deleteCategory(id: Int): Result<ApiResponse<Unit>> = runCatching {
+        api.deleteCategory(id)
+    }
 }
