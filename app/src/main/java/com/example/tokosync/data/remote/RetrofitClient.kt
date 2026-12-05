@@ -27,3 +27,44 @@ class AuthInterceptor(private val tokens: TokenManager) : Interceptor {
     }
 }
 
+/** Memperbarui access token ketika server mengembalikan status 401. */
+class TokenAuthenticator(
+    private val tokens: TokenManager,
+    private val refreshApi: () -> ApiService
+) : Authenticator {
+    override fun authenticate(route: Route?, response: Response): Request? {
+        if (responseCount(response) >= 2) return null
+        val refreshToken = runBlocking { tokens.refreshToken() } ?: run {
+            runBlocking { tokens.clear() }
+            return null
+        }
+        val refreshed = runCatching {
+            runBlocking {
+                refreshApi().refresh(
+                    com.example.tokosync.data.model.RefreshRequest(
+                        refreshToken
+                    )
+                )
+            }
+        }.getOrNull()?.data ?: run {
+            runBlocking { tokens.clear() }
+            return null
+        }
+        runBlocking { tokens.save(refreshed.accessToken, refreshed.refreshToken) }
+        return response.request.newBuilder()
+            .header("Authorization", "Bearer ${refreshed.accessToken}")
+            .build()
+    }
+
+    /** Mencegah autentikasi mencoba refresh token tanpa batas. */
+    private fun responseCount(response: Response): Int {
+        var count = 1
+        var prior = response.priorResponse
+        while (prior != null) {
+            count++
+            prior = prior.priorResponse
+        }
+        return count
+    }
+}
+
