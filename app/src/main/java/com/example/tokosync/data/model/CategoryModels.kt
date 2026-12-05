@@ -7,3 +7,8 @@ data class Category(
     val deskripsi: String?
 )
 
+/** Merepresentasikan data yang dikirim saat membuat atau mengubah kategori. */
+data class CategoryRequest(
+    val nama_kategori: String,
+    val deskripsi: String?
+)
