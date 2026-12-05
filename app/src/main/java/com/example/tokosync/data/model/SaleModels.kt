@@ -28,3 +28,9 @@ data class SaleDetail(
     val subtotal: Double?
 )
 
+/** Merepresentasikan request pembuatan transaksi penjualan. */
+data class SaleRequest(
+    val metode_pembayaran: String,
+    val items: List<SaleItem>,
+    val tanggal: String? = null
+)
