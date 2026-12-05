@@ -29,3 +29,9 @@ data class PurchaseDetail(
     val subtotal: Double?
 )
 
+/** Merepresentasikan request pembuatan transaksi pembelian. */
+data class PurchaseRequest(
+    val supplier_id: Int,
+    val items: List<PurchaseItem>,
+    val tanggal: String? = null
+)
