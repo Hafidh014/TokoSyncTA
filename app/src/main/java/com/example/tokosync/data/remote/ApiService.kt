@@ -30,4 +30,13 @@ interface ApiService {
     @GET("dashboard")
     suspend fun dashboard(): ApiResponse<Dashboard>
 
+    /** Mengambil riwayat transaksi. */
+    @GET("history")
+    suspend fun history(
+        @Query("type") type: String = "all",
+        @Query("start_date") startDate: String? = null,
+        @Query("end_date") endDate: String? = null
+    ): ApiResponse<List<HistoryItem>>
+
+
 }
