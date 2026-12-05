@@ -12,3 +12,10 @@ data class Purchase(
     val details: List<PurchaseDetail> = emptyList()
 )
 
+/** Merepresentasikan item produk dalam transaksi pembelian. */
+data class PurchaseItem(
+    val product_id: Int,
+    val jumlah: Int,
+    val harga_beli: Double
+)
+
