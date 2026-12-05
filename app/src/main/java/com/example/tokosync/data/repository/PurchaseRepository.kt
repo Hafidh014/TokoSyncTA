@@ -11,4 +11,14 @@ class PurchaseRepository(private val api: ApiService) {
         api.purchases().data ?: emptyList()
     }
 
+    /** Membuat transaksi pembelian baru. */
+    suspend fun createPurchase(request: PurchaseRequest): Result<Purchase> = runCatching {
+        api.createPurchase(request).data ?: error("Pembelian gagal disimpan")
+    }
+
+    /** Mengambil detail transaksi pembelian. */
+    suspend fun getPurchase(id: Int): Result<Purchase> = runCatching {
+        api.purchase(id).data ?: error("Detail pembelian tidak ditemukan")
+    }
+
 }
