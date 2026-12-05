@@ -19,4 +19,20 @@ class AuthRepository(
         tokens.save(data.accessToken, data.refreshToken)
     }
 
+    /** Membuat akun admin baru. */
+    suspend fun register(name: String, email: String, password: String): Result<Unit> =
+        runCatching {
+            try {
+                val response = api.register(RegisterRequest(name, email, password))
+                if (!response.success) error(response.message ?: "Registrasi gagal")
+            } catch (exception: HttpException) {
+                val message = exception.response()?.errorBody()?.string()?.let { body ->
+                    runCatching { JSONObject(body).optString("message") }.getOrNull()
+                }.orEmpty()
+                error(message.ifBlank { "Registrasi gagal" })
+            }
+        }
+
+    /** Menghapus token lokal saat pengguna keluar dari aplikasi. */
+    suspend fun logout() = tokens.clear()
 }
