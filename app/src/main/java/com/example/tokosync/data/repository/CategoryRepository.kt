@@ -1,0 +1,15 @@
+package com.example.tokosync.data.repository
+
+import com.example.tokosync.data.model.ApiResponse
+import com.example.tokosync.data.model.Category
+import com.example.tokosync.data.model.CategoryRequest
+import com.example.tokosync.data.remote.ApiService
+
+/** Repository untuk mengelola komunikasi data kategori dengan backend. */
+class CategoryRepository(private val api: ApiService) {
+    /** Mengambil seluruh kategori dari backend. */
+    suspend fun getCategories(): Result<List<Category>> = runCatching {
+        api.categories().data ?: emptyList()
+    }
+
+}
