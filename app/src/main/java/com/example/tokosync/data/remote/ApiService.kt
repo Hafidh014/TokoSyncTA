@@ -1,0 +1,23 @@
+package com.example.tokosync.data.remote
+
+import com.example.tokosync.data.model.*
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import retrofit2.http.Body
+import retrofit2.http.DELETE
+import retrofit2.http.PATCH
+import retrofit2.http.Multipart
+import retrofit2.http.GET
+import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
+import retrofit2.http.Part
+import retrofit2.http.Query
+
+/** Mendefinisikan seluruh endpoint REST yang digunakan aplikasi Android. */
+interface ApiService {
+    /** Mengirim kredensial pengguna untuk proses login. */
+    @POST("auth/login")
+    suspend fun login(@Body request: LoginRequest): ApiResponse<LoginData>
+
+}
