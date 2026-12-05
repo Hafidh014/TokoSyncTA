@@ -20,3 +20,8 @@ data class LoginData(
     val user: User
 )
 
+/** Merepresentasikan token refresh yang dikirim ke backend. */
+data class RefreshRequest(
+    val refreshToken: String
+)
+
