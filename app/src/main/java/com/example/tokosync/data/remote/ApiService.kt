@@ -118,5 +118,27 @@ interface ApiService {
     @DELETE("suppliers/{id}")
     suspend fun deleteSupplier(@Path("id") id: Int): ApiResponse<Unit>
 
+    /** Mengambil seluruh transaksi pembelian. */
+    @GET("purchases")
+    suspend fun purchases(): ApiResponse<List<Purchase>>
+
+    /** Membuat transaksi pembelian baru. */
+    @POST("purchases")
+    suspend fun createPurchase(@Body request: PurchaseRequest): ApiResponse<Purchase>
+
+    /** Mengambil detail pembelian berdasarkan ID. */
+    @GET("purchases/{id}")
+    suspend fun purchase(@Path("id") id: Int): ApiResponse<Purchase>
+
+    /** Mengubah transaksi pembelian berdasarkan ID. */
+    @PUT("purchases/{id}")
+    suspend fun updatePurchase(
+        @Path("id") id: Int,
+        @Body request: PurchaseRequest
+    ): ApiResponse<Purchase>
+
+    /** Menghapus transaksi pembelian berdasarkan ID. */
+    @DELETE("purchases/{id}")
+    suspend fun deletePurchase(@Path("id") id: Int): ApiResponse<Unit>
 
 }
