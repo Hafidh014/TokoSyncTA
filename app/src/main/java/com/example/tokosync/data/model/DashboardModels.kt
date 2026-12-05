@@ -9,3 +9,5 @@ data class Dashboard(
     val pendapatan: Double = 0.0
 )
 
+data class ApiResponse<T>(val success: Boolean, val message: String? = null, val data: T? = null)
+
