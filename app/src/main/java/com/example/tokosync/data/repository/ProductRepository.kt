@@ -37,4 +37,8 @@ class ProductRepository(private val api: ApiService) {
             }
         }
 
+    /** Menghapus produk berdasarkan ID. */
+    suspend fun deleteProduct(id: Int): Result<Unit> = runCatching {
+        api.deleteProduct(id)
+    }.map { }
 }
