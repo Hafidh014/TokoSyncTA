@@ -52,4 +52,25 @@ interface ApiService {
         @Query("end_date") endDate: String? = null
     ): ApiResponse<PurchasesReport>
 
+    /** Mengambil laporan keuntungan. */
+    @GET("reports/profit")
+    suspend fun profitReport(
+        @Query("start_date") startDate: String? = null,
+        @Query("end_date") endDate: String? = null
+    ): ApiResponse<ProfitReport>
+
+    @GET("categories")
+    suspend fun categories(): ApiResponse<List<Category>>
+    @POST("categories")
+    suspend fun createCategory(@Body request: CategoryRequest): ApiResponse<Category>
+    @PUT("categories/{id}")
+    suspend fun updateCategory(
+        @Path("id") id: Int,
+        @Body request: CategoryRequest
+    ): ApiResponse<Category>
+
+    @DELETE("categories/{id}")
+    suspend fun deleteCategory(@Path("id") id: Int): ApiResponse<Unit>
+
+
 }
