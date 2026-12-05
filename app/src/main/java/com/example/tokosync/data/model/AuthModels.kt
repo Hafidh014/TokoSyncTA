@@ -6,3 +6,10 @@ data class User(
     val nama: String,
     val email: String
 )
+
+/** Merepresentasikan kredensial yang dikirim saat login. */
+data class LoginRequest(
+    val email: String,
+    val password: String
+)
+
