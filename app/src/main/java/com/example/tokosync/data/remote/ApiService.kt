@@ -45,4 +45,11 @@ interface ApiService {
         @Query("end_date") endDate: String? = null
     ): ApiResponse<SalesReport>
 
+    /** Mengambil laporan pembelian. */
+    @GET("reports/purchases")
+    suspend fun purchasesReport(
+        @Query("start_date") startDate: String? = null,
+        @Query("end_date") endDate: String? = null
+    ): ApiResponse<PurchasesReport>
+
 }
