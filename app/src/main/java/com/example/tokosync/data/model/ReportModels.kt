@@ -34,4 +34,5 @@ data class PurchaseReportItem(
     val nama_supplier: String?
 )
 
-
+/** Merepresentasikan laporan keuntungan toko. */
+data class ProfitReport(val pendapatan: Double, val modal: Double, val keuntungan: Double)
