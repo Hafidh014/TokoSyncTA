@@ -12,5 +12,11 @@ class AuthRepository(
     private val api: ApiService,
     private val tokens: TokenManager
 ) {
+    /** Melakukan login dan menyimpan token autentikasi. */
+    suspend fun login(email: String, password: String): Result<Unit> = runCatching {
+        val response = api.login(LoginRequest(email, password))
+        val data = response.data ?: error(response.message ?: "Login gagal")
+        tokens.save(data.accessToken, data.refreshToken)
+    }
 
 }
