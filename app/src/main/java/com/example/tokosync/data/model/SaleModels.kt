@@ -18,3 +18,13 @@ data class SaleItem(
     val harga_jual: Double = 0.0
 )
 
+/** Merepresentasikan detail penjualan dari endpoint detail. */
+data class SaleDetail(
+    val id: Int,
+    val product_id: Int,
+    val nama_produk: String?,
+    val jumlah: Int,
+    val harga_jual: Double,
+    val subtotal: Double?
+)
+
