@@ -68,3 +68,21 @@ class TokenAuthenticator(
     }
 }
 
+/** Membuat ApiService dengan Retrofit, interceptor, dan authenticator token. */
+object RetrofitClient {
+    fun api(context: Context): ApiService {
+        val tokens = TokenManager(context.applicationContext)
+        lateinit var apiService: ApiService
+        val client = OkHttpClient.Builder()
+            .addInterceptor(AuthInterceptor(tokens))
+            .authenticator(TokenAuthenticator(tokens) { apiService })
+            .build()
+        apiService = Retrofit.Builder()
+            .baseUrl(BuildConfig.BASE_URL)
+            .client(client)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(ApiService::class.java)
+        return apiService
+    }
+}
