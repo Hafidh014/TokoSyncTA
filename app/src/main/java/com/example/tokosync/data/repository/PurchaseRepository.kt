@@ -21,4 +21,13 @@ class PurchaseRepository(private val api: ApiService) {
         api.purchase(id).data ?: error("Detail pembelian tidak ditemukan")
     }
 
+    /** Mengubah transaksi pembelian. */
+    suspend fun updatePurchase(id: Int, request: PurchaseRequest): Result<Purchase> = runCatching {
+        api.updatePurchase(id, request).data ?: error("Pembelian gagal diubah")
+    }
+
+    /** Menghapus transaksi pembelian berdasarkan ID. */
+    suspend fun deletePurchase(id: Int): Result<Unit> = runCatching {
+        api.deletePurchase(id)
+    }.map { }
 }
