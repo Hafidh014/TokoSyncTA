@@ -24,5 +24,17 @@ class ProductRepository(private val api: ApiService) {
         api.updateProduct(id, request).data ?: error("Produk gagal diubah")
     }
 
+    /** Mengunggah foto produk ke backend. */
+    suspend fun uploadProductPhoto(id: Int, photo: MultipartBody.Part): Result<Product> =
+        runCatching {
+            try {
+                api.uploadProductPhoto(id, photo).data ?: error("Foto produk gagal diunggah")
+            } catch (exception: HttpException) {
+                val message = exception.response()?.errorBody()?.string()?.let { body ->
+                    runCatching { JSONObject(body).optString("message") }.getOrNull()
+                }.orEmpty()
+                error(message.ifBlank { "Foto produk gagal diunggah" })
+            }
+        }
 
 }
