@@ -12,4 +12,9 @@ class CategoryRepository(private val api: ApiService) {
         api.categories().data ?: emptyList()
     }
 
+    /** Membuat kategori baru pada backend. */
+    suspend fun createCategory(request: CategoryRequest): Result<Category> = runCatching {
+        api.createCategory(request).data ?: error("Kategori gagal dibuat")
+    }
+
 }
